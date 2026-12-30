@@ -113,37 +113,37 @@ def apply_filters(df):
     # NUMERICAL RANGE FILTERS
     # ==========================================
 
-    numerical_filter_columns = [
-    "adr",
-]
+        numerical_filter_columns = [
+            "adr",
+        ]
 
-filter_descriptions = {
-    "adr": (
-        "Average Daily Rate: average revenue earned per occupied "
-        "room per day. It is not the total booking cost."
-    )
-}
+        filter_descriptions = {
+            "adr": (
+                "Average Daily Rate: average revenue earned per occupied "
+                "room per day. It is not the total booking cost."
+                    )
+            }            
 
-filter_labels = {
-    "adr": "ADR (Average Daily Rate)"
-}
+        filter_labels = {
+            "adr": "ADR (Average Daily Rate)"
+        }
 
-# Set a practical display limit for ADR
-numeric_filter_max = {
-    "adr": 300
-}
+    # Set a practical display limit for ADR
+        numeric_filter_max = {
+            "adr": 300
+        }
 
-with st.sidebar.expander("Numerical Filters", expanded=False):
+        with st.sidebar.expander("Numerical Filters", expanded=False):
 
-    for column in numerical_filter_columns:
+        for column in numerical_filter_columns:
 
         if column not in df.columns:
             continue
 
-        values = pd.to_numeric(
-            df[column],
-            errors="coerce"
-        ).dropna()
+            values = pd.to_numeric(
+                df[column],
+                errors="coerce"
+            ).dropna()
 
         if values.empty:
             continue
