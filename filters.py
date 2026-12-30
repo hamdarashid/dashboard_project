@@ -129,7 +129,7 @@ def apply_filters(df):
     }
 
     numeric_filter_max = {
-        "adr": 300
+        "adr": 600
     }
 
     with st.sidebar.expander("Numerical Filters", expanded=False):
