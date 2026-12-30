@@ -133,28 +133,28 @@ def apply_filters(df):
             "adr": 300
         }
 
-        with st.sidebar.expander("Numerical Filters", expanded=False):
+            with st.sidebar.expander("Numerical Filters", expanded=False):
 
-        for column in numerical_filter_columns:
+                for column in numerical_filter_columns:
 
-        if column not in df.columns:
-            continue
+                    if column not in df.columns:
+                    continue
 
-            values = pd.to_numeric(
-                df[column],
-                errors="coerce"
-            ).dropna()
+                    values = pd.to_numeric(
+                    df[column],
+                    errors="coerce"
+                    ).dropna()
 
-        if values.empty:
-            continue
+                    if values.empty:
+                    continue
 
-        min_value = float(values.min())
+                    min_value = float(values.min())
 
         # Use custom maximum where specified
-        max_value = numeric_filter_max.get(
-            column,
-            float(values.max())
-        )
+                    max_value = numeric_filter_max.get(
+                    column,
+                    float(values.max())
+                    )
 
         if min_value >= max_value:
             continue
