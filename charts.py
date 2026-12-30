@@ -280,24 +280,40 @@ def show_revenue_analysis(df):
 
     # Chart 2: ADR Distribution
 
+    # Chart 2: ADR Distribution
     st.subheader("ADR Distribution")
 
-    fig, ax = plt.subplots(figsize=(10, 5))
+    # Exclude extreme ADR outliers
+    adr_df = df[df["adr"].between(0, 300)]
+
+    fig, ax = plt.subplots(figsize=(11, 6))
 
     sns.histplot(
-        data=df,
+        data=adr_df,
         x="adr",
         bins=40,
         kde=True,
-        color="#36A2EB",
+        color="steelblue",
+        edgecolor="white",
         ax=ax
+        )
+
+    ax.set_title(
+    "Distribution of Average Daily Rate (ADR)",
+    fontsize=16
     )
 
-    ax.set_title("Distribution of Average Daily Rate")
-    ax.set_xlabel("Average Daily Rate (ADR)")
-    ax.set_ylabel("Frequency")
+    ax.set_xlabel("Average Daily Rate", fontsize=12)
+    ax.set_ylabel("Number of Bookings", fontsize=12)
+
+    ax.set_xlim(0, 300)
+    ax.grid(axis="y", alpha=0.3)
+    ax.set_axisbelow(True)
+
+    fig.tight_layout()
 
     show_matplotlib_chart(fig)
+    plt.close(fig))
 
     # Chart 6: ADR by Hotel Type (Box Plot)
 
