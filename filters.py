@@ -114,62 +114,72 @@ def apply_filters(df):
     # ==========================================
 
     numerical_filter_columns = [
-        "adr",
-    ]
+    "adr",
+]
 
-    filter_descriptions = {
-        "adr": (
-            "Average Daily Rate: average revenue earned per occupied "
-            "room per day. It is not the total booking cost."
+filter_descriptions = {
+    "adr": (
+        "Average Daily Rate: average revenue earned per occupied "
+        "room per day. It is not the total booking cost."
+    )
+}
+
+filter_labels = {
+    "adr": "ADR (Average Daily Rate)"
+}
+
+# Set a practical display limit for ADR
+numeric_filter_max = {
+    "adr": 300
+}
+
+with st.sidebar.expander("Numerical Filters", expanded=False):
+
+    for column in numerical_filter_columns:
+
+        if column not in df.columns:
+            continue
+
+        values = pd.to_numeric(
+            df[column],
+            errors="coerce"
+        ).dropna()
+
+        if values.empty:
+            continue
+
+        min_value = float(values.min())
+
+        # Use custom maximum where specified
+        max_value = numeric_filter_max.get(
+            column,
+            float(values.max())
         )
-    }
 
-    filter_labels = {
-        "adr": "ADR (Average Daily Rate)"
-    }
+        if min_value >= max_value:
+            continue
 
-    with st.sidebar.expander("Numerical Filters", expanded=False):
+        st.caption(filter_descriptions[column])
 
-        for column in numerical_filter_columns:
+        selected_range = st.slider(
+            filter_labels[column],
+            min_value=min_value,
+            max_value=max_value,
+            value=(min_value, max_value),
+            key=f"dynamic_filter_numeric_{column}"
+        )
 
-            if column not in df.columns:
-                continue
+        numeric_values = pd.to_numeric(
+            filtered_df[column],
+            errors="coerce"
+        )
 
-            values = pd.to_numeric(
-                df[column],
-                errors="coerce"
-            ).dropna()
-
-            if values.empty:
-                continue
-
-            min_value = float(values.min())
-            max_value = float(values.max())
-
-            if min_value == max_value:
-                continue
-
-            st.caption(filter_descriptions[column])
-
-            selected_range = st.slider(
-                filter_labels[column],
-                min_value=min_value,
-                max_value=max_value,
-                value=(min_value, max_value),
-                key=f"dynamic_filter_numeric_{column}"
+        filtered_df = filtered_df[
+            numeric_values.between(
+                selected_range[0],
+                selected_range[1]
             )
-
-            numeric_values = pd.to_numeric(
-                filtered_df[column],
-                errors="coerce"
-            )
-
-            filtered_df = filtered_df[
-                numeric_values.between(
-                    selected_range[0],
-                    selected_range[1]
-                )
-            ]
+        ]
 
     # ==========================================
     # CATEGORICAL FILTERS
