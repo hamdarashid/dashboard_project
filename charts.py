@@ -313,7 +313,7 @@ def show_revenue_analysis(df):
     fig.tight_layout()
 
     show_matplotlib_chart(fig)
-    plt.close(fig))
+    plt.close(fig)
 
     # Chart 6: ADR by Hotel Type (Box Plot)
 
